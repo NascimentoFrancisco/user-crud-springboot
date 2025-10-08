@@ -12,3 +12,5 @@ spring:
       ddl-auto: none
     properties:
       hibernate.format_sql: true
+  security:
+    jwt-secret-key: ${JTW_SECRET_KEY}

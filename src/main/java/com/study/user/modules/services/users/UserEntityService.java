@@ -3,6 +3,7 @@ package com.study.user.modules.services.users;
 import com.study.user.modules.models.UserEntity;
 import com.study.user.modules.repository.users.UserEntityRepository;
 import com.study.user.modules.validations.UserEntityValidator;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,14 +15,17 @@ public class UserEntityService {
 
     private final UserEntityRepository userEntityRepository;
     private final UserEntityValidator userEntityValidator;
+    private final PasswordEncoder encoder;
 
-    public UserEntityService(UserEntityRepository userEntityRepository, UserEntityValidator userEntityValidator) {
+    public UserEntityService(UserEntityRepository userEntityRepository, UserEntityValidator userEntityValidator, PasswordEncoder encoder) {
         this.userEntityRepository = userEntityRepository;
         this.userEntityValidator = userEntityValidator;
+        this.encoder = encoder;
     }
 
     public UserEntity save(UserEntity user){
         this.userEntityValidator.validateUniqueUserEntity(user);
+        user.setPassword(this.encoder.encode(user.getPassword()));
         return this.userEntityRepository.save(user);
     }
 
